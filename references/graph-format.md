@@ -119,6 +119,6 @@ name every node an agent will touch.
 
 The starter graph (text → LLM prompt-writer → image) with named nodes lives in
 this skill at [`examples/poster.noodle-graph.json`](../examples/poster.noodle-graph.json):
-`Idea` (text) → llm (`zai-org/glm-5.2`, system = prompt-writer) → `Poster`
-(image, `nano-banana-2-lite`, size `1k`). Wires: `n1.text→n2.prompt`,
+`Idea` (text) → llm (`z-ai/glm-5.3-flash`, system = prompt-writer) → `Poster`
+(image, `nano-banana-2-fast`, size `2k`). Wires: `n1.text→n2.prompt`,
 `n2.text→n3.prompt`.
