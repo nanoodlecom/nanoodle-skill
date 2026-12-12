@@ -71,7 +71,7 @@ nanoodle --help | --version
   file or a share URL directly.
 - `--input k=v` — set a workflow input (`Text=hello`, `n2.system=@notes.txt`;
   `@path` reads a file — media files ride as media, `.txt`/`.md`/`.json` as text)
-- `--set k=v` — override a setting (`n3.model=flux-pro`, `n3.size=1k`)
+- `--set k=v` — override a setting (`n3.model=flux-pro`, `n3.size=2k`)
 - `--out dir` — directory for media outputs (default `./noodle-out`, created
   only when needed). Media is always written to disk as `<OutputKey>.<ext>` —
   extension follows MIME, so use the path the CLI prints, don't hard-code
@@ -102,7 +102,7 @@ flag surface:
 
 ```sh
 nanoodle-py inspect graph.json
-nanoodle-py run graph.json --input Text="a cozy ramen shop" --set n3.size=1k --out ./out --json
+nanoodle-py run graph.json --input Text="a cozy ramen shop" --set n3.size=2k --out ./out --json
 ```
 
 Porting notes (Python vs Node CLI):
@@ -212,8 +212,8 @@ kinds (text | image | audio | video), no cycles:
   "v": 1,
   "nodes": [
     { "id": "n1", "type": "text",  "name": "Idea",   "fields": { "text": "a cozy ramen shop" } },
-    { "id": "n2", "type": "llm",   "fields": { "model": "zai-org/glm-5.2", "system": "You write image prompts..." } },
-    { "id": "n3", "type": "image", "name": "Poster", "fields": { "model": "nano-banana-2-lite", "size": "1k" } }
+    { "id": "n2", "type": "llm",   "fields": { "model": "z-ai/glm-5.3-flash", "system": "You write image prompts..." } },
+    { "id": "n3", "type": "image", "name": "Poster", "fields": { "model": "nano-banana-2-fast", "size": "2k" } }
   ],
   "links": [
     { "id": "l1", "from": { "node": "n1", "port": "text" }, "to": { "node": "n2", "port": "prompt" } },
